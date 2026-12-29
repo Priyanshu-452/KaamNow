@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Earnings - KaamNow</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">KaamNow</div>
+
+    <nav>
+        <a href="{% url 'worker_dashboard' %}" data-i18n="dashboard">Dashboard</a>
+        <a href="{% url 'available_jobs' %}" data-i18n="jobs">Jobs</a>
+        <a href="{% url 'availability' %}" data-i18n="availability">Availability</a>
+        <a href="{% url 'home' %}" data-i18n="home">Home</a>
+
+        <select id="language-selector">
+            <option value="en">English</option>
+            <option value="hi">हिंदी</option>
+        </select>
+    </nav>
+
+</header>
+
+
+<section class="earnings-section">
+
+    <h1 data-i18n="my_earnings">My Earnings</h1>
+
+
+    <div class="earning-box">
+
+        <h2>₹0</h2>
+
+        <p data-i18n="total_earnings">Total Earnings</p>
+
+    </div>
+
+
+    <div class="earning-box">
+
+        <h2>0</h2>
+
+        <p data-i18n="completed_jobs">Completed Jobs</p>
+
+    </div>
+
+
+    <div class="earning-box">
+
+        <h2>₹0</h2>
+
+        <p data-i18n="this_month">This Month</p>
+
+    </div>
+
+
+    <div class="notification">
+
+        <h3 data-i18n="earnings_history">Earnings History</h3>
+
+        <p data-i18n="earnings_message">
+            Your earnings will appear here after completing jobs.
+        </p>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <p data-i18n="footer">© 2026 KaamNow. All Rights Reserved.</p>
+
+</footer>
+
+
+<script src="{% static 'js/script.js' %}"></script>
+
+</body>
+</html>

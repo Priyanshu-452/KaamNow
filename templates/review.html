@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Review - KaamNow</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">KaamNow</div>
+
+    <nav>
+        <a href="{% url 'customer_dashboard' %}" data-i18n="dashboard">Dashboard</a>
+        <a href="{% url 'booking_history' %}" data-i18n="bookings">Bookings</a>
+        <a href="{% url 'home' %}" data-i18n="home">Home</a>
+
+        <select id="language-selector">
+            <option value="en">English</option>
+            <option value="hi">हिंदी</option>
+        </select>
+    </nav>
+
+</header>
+
+
+<section class="review-box">
+
+    <h1 data-i18n="review_worker">Review Worker</h1>
+
+
+    <form method="POST" action="{% url 'review' %}">
+
+        {% csrf_token %}
+
+
+        <label data-i18n="rating">Rating</label>
+
+        <select name="rating" required>
+
+            <option value="" data-i18n="select_rating">Select Rating</option>
+            <option value="5" data-i18n="excellent">5 - Excellent</option>
+            <option value="4" data-i18n="very_good">4 - Very Good</option>
+            <option value="3" data-i18n="good">3 - Good</option>
+            <option value="2" data-i18n="average">2 - Average</option>
+            <option value="1" data-i18n="poor">1 - Poor</option>
+
+        </select>
+
+
+        <label data-i18n="your_review">Your Review</label>
+
+        <textarea
+            name="review"
+            placeholder="Write your review"
+            data-i18n-placeholder="review_placeholder"
+            required
+        ></textarea>
+
+
+        <button type="submit" data-i18n="submit_review">
+            Submit Review
+        </button>
+
+    </form>
+
+</section>
+
+
+<footer>
+
+    <p data-i18n="footer">© 2026 KaamNow. All Rights Reserved.</p>
+
+</footer>
+
+
+<script src="{% static 'js/script.js' %}"></script>
+
+</body>
+</html>

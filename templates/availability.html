@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Worker Availability - KaamNow</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">KaamNow</div>
+
+    <nav>
+        <a href="{% url 'worker_dashboard' %}" data-i18n="dashboard">Dashboard</a>
+        <a href="{% url 'availability' %}" data-i18n="availability">Availability</a>
+        <a href="{% url 'available_jobs' %}" data-i18n="jobs">Jobs</a>
+        <a href="{% url 'home' %}" data-i18n="home">Home</a>
+
+        <select id="language-selector">
+            <option value="en">English</option>
+            <option value="hi">हिंदी</option>
+        </select>
+    </nav>
+
+</header>
+
+
+<section class="availability-box">
+
+    <h1 data-i18n="manage_availability">Manage Availability</h1>
+
+    <form method="POST" action="{% url 'availability' %}">
+
+        {% csrf_token %}
+
+        <label data-i18n="availability_status">Availability Status</label>
+
+        <select name="status" required>
+
+            <option value="Online" data-i18n="online">Online</option>
+            <option value="Offline" data-i18n="offline">Offline</option>
+
+        </select>
+
+
+        <label data-i18n="current_location">Current Location</label>
+
+        <input
+            type="text"
+            name="location"
+            placeholder="Enter your current location"
+            data-i18n-placeholder="current_location_placeholder"
+            required
+        >
+
+
+        <label data-i18n="available_from">Available From</label>
+
+        <input
+            type="time"
+            name="start_time"
+        >
+
+
+        <label data-i18n="available_until">Available Until</label>
+
+        <input
+            type="time"
+            name="end_time"
+        >
+
+
+        <label data-i18n="available_days">Available Days</label>
+
+        <div class="availability-options">
+
+            <label>
+                <input type="checkbox" name="days" value="Monday">
+                <span data-i18n="monday">Monday</span>
+            </label>
+
+            <label>
+                <input type="checkbox" name="days" value="Tuesday">
+                <span data-i18n="tuesday">Tuesday</span>
+            </label>
+
+            <label>
+                <input type="checkbox" name="days" value="Wednesday">
+                <span data-i18n="wednesday">Wednesday</span>
+            </label>
+
+            <label>
+                <input type="checkbox" name="days" value="Thursday">
+                <span data-i18n="thursday">Thursday</span>
+            </label>
+
+            <label>
+                <input type="checkbox" name="days" value="Friday">
+                <span data-i18n="friday">Friday</span>
+            </label>
+
+            <label>
+                <input type="checkbox" name="days" value="Saturday">
+                <span data-i18n="saturday">Saturday</span>
+            </label>
+
+            <label>
+                <input type="checkbox" name="days" value="Sunday">
+                <span data-i18n="sunday">Sunday</span>
+            </label>
+
+        </div>
+
+
+        <button type="submit" data-i18n="save_availability">
+            Save Availability
+        </button>
+
+    </form>
+
+</section>
+
+
+<footer>
+
+    <p data-i18n="footer">© 2026 KaamNow. All Rights Reserved.</p>
+
+</footer>
+
+
+<script src="{% static 'js/script.js' %}"></script>
+
+</body>
+</html>

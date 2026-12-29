@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Jobs - KaamNow</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">KaamNow</div>
+
+    <nav>
+        <a href="{% url 'worker_dashboard' %}" data-i18n="dashboard">Dashboard</a>
+        <a href="{% url 'available_jobs' %}" data-i18n="available_jobs">Available Jobs</a>
+        <a href="{% url 'earnings' %}" data-i18n="earnings">Earnings</a>
+        <a href="{% url 'availability' %}" data-i18n="availability">Availability</a>
+        <a href="{% url 'home' %}" data-i18n="home">Home</a>
+
+        <select id="language-selector">
+            <option value="en">English</option>
+            <option value="hi">हिंदी</option>
+        </select>
+    </nav>
+
+</header>
+
+
+<section class="jobs-section">
+
+    <h1 data-i18n="my_jobs">My Jobs</h1>
+
+
+    {% if bookings %}
+
+        {% for booking in bookings %}
+
+        <div class="job-card">
+
+            <h3>{{ booking.work }}</h3>
+
+            <p>
+                <strong data-i18n="customer">Customer:</strong>
+                {{ booking.customer.fullname }}
+            </p>
+
+            <p>
+                <strong data-i18n="mobile">Mobile:</strong>
+                {{ booking.customer.mobile }}
+            </p>
+
+            <p>
+                <strong data-i18n="location">Location:</strong>
+                {{ booking.location }}
+            </p>
+
+            <p>
+                <strong data-i18n="date">Date:</strong>
+                {{ booking.booking_date }}
+            </p>
+
+            <p>
+                <strong data-i18n="time">Time:</strong>
+                {{ booking.booking_time }}
+            </p>
+
+            <p>
+                <strong data-i18n="budget">Budget:</strong>
+                ₹{{ booking.budget }}
+            </p>
+
+            <p>
+                <strong data-i18n="workers_required">Workers Required:</strong>
+                {{ booking.workers_required }}
+            </p>
+
+            <p>
+                <strong data-i18n="status">Status:</strong>
+
+                {% if booking.status == "Accepted" %}
+                    <span class="status status-online">
+                        Accepted
+                    </span>
+
+                {% elif booking.status == "Paid" %}
+                    <span class="status status-online">
+                        Paid
+                    </span>
+
+                {% elif booking.status == "Completed" %}
+                    <span class="status status-approved">
+                        Completed
+                    </span>
+
+                {% elif booking.status == "In Progress" %}
+                    <span class="status status-online">
+                        In Progress
+                    </span>
+
+                {% else %}
+                    <span class="status status-pending">
+                        {{ booking.status }}
+                    </span>
+                {% endif %}
+
+            </p>
+
+
+            <!-- START JOURNEY BUTTON -->
+
+            {% if booking.status == "Accepted" or booking.status == "Paid" %}
+
+                <form method="POST"
+                      action="{% url 'start_journey' %}"
+                      class="start-journey-form">
+
+                    {% csrf_token %}
+
+                    <input type="hidden"
+                           name="booking_id"
+                           value="{{ booking.id }}">
+
+                    <button type="submit" class="btn-success">
+                        Start Journey
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+
+            <!-- GPS TRACKING STATUS -->
+
+            {% if booking.status == "In Progress" %}
+
+                <p class="gps-status"
+                   data-booking-id="{{ booking.id }}">
+                    Starting GPS tracking...
+                </p>
+
+            {% endif %}
+
+
+            <!-- COMPLETE JOB BUTTON -->
+
+            {% if booking.status == "In Progress" %}
+
+                <form method="POST" action="{% url 'complete_job' %}"
+                      class="complete-job-form">
+
+                    {% csrf_token %}
+
+                    <input type="hidden"
+                           name="booking_id"
+                           value="{{ booking.id }}">
+
+                    <button type="submit" class="btn-success">
+                        Complete Job
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="notification">
+
+            <h3 data-i18n="no_jobs_found">No Jobs Found</h3>
+
+            <p data-i18n="assigned_jobs_message">
+                Your assigned jobs will appear here.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+
+<footer>
+
+    <p data-i18n="footer">© 2026 KaamNow. All Rights Reserved.</p>
+
+</footer>
+
+
+<script src="{% static 'js/script.js' %}"></script>
+
+
+<script>
+
+// ================================
+// SEND WORKER LIVE LOCATION
+// ================================
+
+document.querySelectorAll(".gps-status").forEach(function(statusElement) {
+
+    const bookingId = statusElement.dataset.bookingId;
+
+    const csrfToken = document.querySelector(
+        ".complete-job-form input[name='csrfmiddlewaretoken']"
+    )?.value;
+
+    if (!navigator.geolocation) {
+        statusElement.innerText = "GPS is not supported.";
+        return;
+    }
+
+    function sendLocation() {
+
+        navigator.geolocation.getCurrentPosition(
+
+            function(position) {
+
+                const latitude = position.coords.latitude;
+                const longitude = position.coords.longitude;
+
+                fetch("{% url 'update_worker_location' %}", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRFToken": csrfToken
+                    },
+
+                    body: JSON.stringify({
+
+                        booking_id: bookingId,
+                        latitude: latitude,
+                        longitude: longitude
+
+                    })
+
+                })
+
+                .then(response => response.json())
+
+                .then(data => {
+
+                    if (data.success) {
+
+                        statusElement.innerText =
+                            "Live GPS Tracking Active | Location Updated";
+
+                    } else {
+
+                        statusElement.innerText =
+                            "Location update failed.";
+
+                    }
+
+                })
+
+                .catch(error => {
+
+                    statusElement.innerText =
+                        "Unable to send location.";
+
+                });
+
+            },
+
+            function(error) {
+
+                statusElement.innerText =
+                    "Please allow GPS location permission.";
+
+            },
+
+            {
+                enableHighAccuracy: true,
+                timeout: 15000,
+                maximumAge: 0
+            }
+
+        );
+
+    }
+
+    // First location update
+    sendLocation();
+
+    // Update location every 7 seconds
+    const trackingInterval = setInterval(sendLocation, 7000);
+
+    // Stop browser-side updates when leaving this page
+    window.addEventListener("beforeunload", function() {
+        clearInterval(trackingInterval);
+    });
+
+});
+
+</script>
+
+
+</body>
+</html>

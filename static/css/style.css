@@ -1,0 +1,1405 @@
+
+/* =========================================
+   KAAMNOW - COMPLETE STYLE.CSS
+   Professional Navy Blue + Orange Theme
+========================================= */
+
+/* =========================================
+   1. RESET & COMMON
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #142d59;
+    background: #ffffff;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+button,
+.btn {
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+/* =========================================
+   2. NAVBAR
+========================================= */
+
+.navbar {
+    width: 100%;
+    min-height: 75px;
+    padding: 14px 7%;
+    background: #142d59;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.logo,
+.footer-logo {
+    font-size: 27px;
+    font-weight: 700;
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+.logo span,
+.footer-logo span {
+    color: #f28c18;
+}
+
+body > header .logo {
+    color: #ffffff;
+}
+
+body > header .logo span {
+    color: #f28c18;
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.navbar nav a {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 500;
+    transition: 0.25s;
+}
+
+.navbar nav a:hover {
+    color: #f28c18;
+}
+
+#language-selector {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+    color: #142d59;
+    background: #ffffff;
+}
+
+/* About / Signup Header */
+
+body > header {
+    width: 100%;
+    min-height: 75px;
+    padding: 14px 7%;
+    background: #142d59;
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+body > header .logo {
+    font-size: 27px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+body > header nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+body > header nav a {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+body > header nav a:hover {
+    color: #f28c18;
+}
+
+/* Dashboard Navbar Orange Strip */
+
+body:has(.dashboard) .navbar,
+body:has(.dashboard) > header {
+    border-bottom: 5px solid #f28c18;
+}
+
+/* =========================================
+   3. BUTTONS
+========================================= */
+
+.btn {
+    display: inline-block;
+    padding: 11px 23px;
+    background: #f28c18;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.btn:hover {
+    background: #142d59;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    padding: 10px 18px;
+    background: #16834a;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+}
+
+.btn-danger {
+    padding: 10px 18px;
+    background: #d93636;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+}
+
+.btn-warning {
+    padding: 10px 18px;
+    background: #f28c18;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+}
+
+/* =========================================
+   4. HOME PAGE
+========================================= */
+
+.home-banner {
+    width: 100%;
+    overflow: hidden;
+}
+
+.home-banner img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.hero {
+    width: 100%;
+    min-height: 300px;
+    padding: 22px 7%;
+    background: #f3f6fb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    text-align: center;
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 750px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.hero h1 {
+    color: #142d59;
+    font-size: 40px;
+    line-height: 1.25;
+    margin-bottom: 13px;
+}
+
+.hero p {
+    color: #626f83;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 17px;
+}
+
+.hero-tag {
+    display: inline-block;
+    padding: 7px 15px;
+    background: #fff0dc;
+    color: #f28c18;
+    border-radius: 30px;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.hero-content .btn {
+    margin: 5px;
+}
+
+/* Home Section Heading */
+
+.section-heading {
+    width: 100%;
+    text-align: center;
+    margin: 0 auto 20px;
+}
+
+.section-heading h2 {
+    font-size: 30px;
+    color: #142d59;
+}
+
+.section-heading p {
+    color: #626f83;
+    margin-top: 6px;
+}
+
+/* Services */
+
+.services {
+    padding: 15px 7% 38px;
+    margin-top: 0;
+    background: #ffffff;
+}
+
+.services-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.service-box {
+    background: #ffffff;
+    padding: 25px 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(20, 45, 89, 0.07);
+    transition: 0.25s;
+}
+
+.service-box:hover {
+    transform: translateY(-4px);
+    border-color: #f28c18;
+}
+
+.service-icon {
+    font-size: 36px;
+    color: #f28c18;
+    margin-bottom: 12px;
+}
+
+.service-box h3 {
+    color: #142d59;
+    margin-bottom: 9px;
+}
+
+.service-box p {
+    color: #626f83;
+}
+
+/* How It Works */
+
+.how-it-works {
+    padding: 50px 7%;
+    background: #f3f6fb;
+}
+
+.steps-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 22px;
+}
+
+.step {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(20, 45, 89, 0.07);
+}
+
+.step-number {
+    width: 45px;
+    height: 45px;
+    background: #f28c18;
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+    font-weight: 700;
+}
+
+/* =========================================
+   5. ABOUT PAGE
+========================================= */
+
+.about-section {
+    width: 100%;
+    min-height: 65vh;
+    padding: 55px 7%;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.about-section h1,
+.about-section h2 {
+    color: #142d59;
+    margin-bottom: 18px;
+}
+
+.about-section h1 {
+    font-size: 34px;
+}
+
+.about-section p {
+    width: 100%;
+    max-width: 850px;
+    color: #626f83;
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 0 auto 15px;
+}
+
+/* =========================================
+   6. LOGIN / SIGNUP
+========================================= */
+
+.form-section {
+    width: 100%;
+    min-height: 75vh;
+    padding: 40px 20px;
+    background: #f3f6fb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.form-box {
+    width: 100%;
+    max-width: 450px;
+    padding: 32px;
+    background: #ffffff;
+    border: 1px solid #e5eaf2;
+    border-radius: 12px;
+    box-shadow: 0 5px 22px rgba(20, 45, 89, 0.09);
+}
+
+.form-box h2 {
+    text-align: center;
+    color: #142d59;
+    margin-bottom: 23px;
+}
+
+form label {
+    display: block;
+    color: #142d59;
+    font-weight: 500;
+    margin-bottom: 7px;
+}
+
+form input,
+form select,
+form textarea {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 16px;
+    border: 1px solid #d7dfeb;
+    border-radius: 6px;
+    outline: none;
+    background: #ffffff;
+    color: #142d59;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+    border-color: #f28c18;
+    box-shadow: 0 0 0 2px rgba(242, 140, 24, 0.10);
+}
+
+form button {
+    width: 100%;
+    padding: 12px;
+    background: #f28c18;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    font-weight: 600;
+}
+
+form button:hover {
+    background: #142d59;
+}
+
+/* =========================================
+   7. COMMON DASHBOARD PAGE
+========================================= */
+
+.dashboard,
+.find-worker,
+.admin-section,
+.history-section,
+.jobs-section,
+.earnings-section {
+    width: 100%;
+    min-height: 70vh;
+    padding: 35px 7%;
+    background: #f3f6fb;
+}
+
+/* Dashboard Heading */
+
+.dashboard-header {
+    width: 100%;
+    padding: 24px 28px;
+    margin: 0 0 25px;
+    background: #142d59;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    box-shadow: none;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dashboard-header h1,
+.dashboard-header h2 {
+    width: 100%;
+    color: #ffffff;
+    margin: 0;
+    text-align: center;
+}
+
+/* Dashboard Cards Grid */
+
+.dashboard-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    align-items: stretch;
+}
+
+/* Dashboard Cards */
+
+.dashboard-box {
+    width: 100%;
+    min-width: 0;
+    min-height: 155px;
+    padding: 23px;
+    background: #ffffff;
+    border: 1px solid #e5eaf2;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(20, 45, 89, 0.07);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    text-align: left;
+    transition: 0.25s;
+}
+
+.dashboard-box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(20, 45, 89, 0.11);
+}
+
+.dashboard-box h3 {
+    color: #142d59;
+    margin-bottom: 9px;
+}
+
+.dashboard-box p {
+    color: #626f83;
+    margin-bottom: 7px;
+}
+
+.dashboard-box a {
+    display: inline-block;
+    width: auto;
+    padding: 8px 14px;
+    margin-top: 10px;
+    background: #fff0dc;
+    color: #f28c18;
+    border-radius: 6px;
+    box-shadow: none;
+    font-weight: 600;
+}
+
+.dashboard-box a:hover {
+    background: #f28c18;
+    color: #ffffff;
+}
+
+/* Admin and Earning Cards */
+
+.admin-card,
+.earning-box {
+    background: #ffffff;
+    padding: 22px;
+    border: 1px solid #e5eaf2;
+    border-radius: 11px;
+    box-shadow: 0 4px 15px rgba(20, 45, 89, 0.07);
+}
+
+.admin-card h3,
+.earning-box h3 {
+    color: #142d59;
+    margin-bottom: 10px;
+}
+
+.admin-card p,
+.earning-box p {
+    color: #626f83;
+}
+
+/* =========================================
+   8. FIND WORKER
+========================================= */
+
+.find-worker > h1 {
+    text-align: center;
+    color: #142d59;
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.search-form {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto 30px;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #e5eaf2;
+    border-radius: 11px;
+    box-shadow: 0 4px 15px rgba(20, 45, 89, 0.07);
+}
+
+/* Worker Cards Grid */
+
+.find-worker > div:has(> .worker-card) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    align-items: stretch;
+}
+
+.worker-card {
+    width: 100%;
+    min-width: 0;
+    min-height: 215px;
+    margin: 0;
+    padding: 21px;
+    background: #ffffff;
+    border: 1px solid #e1e7f0;
+    border-radius: 11px;
+    box-shadow: 0 4px 12px rgba(20, 45, 89, 0.07);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.worker-card h3 {
+    color: #142d59;
+    font-size: 18px;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.worker-card p {
+    width: 100%;
+    color: #626f83;
+    font-size: 14px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.worker-card .btn {
+    width: 100%;
+    margin-top: auto;
+    text-align: center;
+}
+
+/* No Workers Message */
+
+.find-worker .notification {
+    width: 100%;
+    text-align: center;
+}
+
+/* =========================================
+   9. BOOKING
+========================================= */
+
+.booking-box,
+.booking-details {
+    background: #ffffff;
+    padding: 25px;
+    margin: 20px 0;
+    border: 1px solid #e5eaf2;
+    border-radius: 11px;
+    box-shadow: 0 4px 15px rgba(20, 45, 89, 0.07);
+}
+
+.booking-box h2,
+.booking-details h2 {
+    color: #142d59;
+    margin-bottom: 15px;
+}
+
+.booking-box p,
+.booking-details p {
+    color: #626f83;
+    margin-bottom: 8px;
+}
+
+/* =========================================
+   10. PAYMENT
+========================================= */
+
+.payment-box {
+    width: calc(100% - 30px);
+    max-width: 550px;
+    margin: 30px auto;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #e5eaf2;
+    border-radius: 11px;
+    box-shadow: 0 4px 15px rgba(20, 45, 89, 0.08);
+}
+
+.payment-box h2 {
+    color: #142d59;
+    margin-bottom: 20px;
+}
+
+.payment-box p {
+    color: #626f83;
+    margin-bottom: 10px;
+}
+
+/* =========================================
+   11. REVIEW
+========================================= */
+
+.review-box {
+    width: calc(100% - 30px);
+    max-width: 600px;
+    margin: 25px auto;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #e5eaf2;
+    border-radius: 11px;
+    box-shadow: 0 4px 15px rgba(20, 45, 89, 0.07);
+}
+
+.review-box h2 {
+    color: #142d59;
+    margin-bottom: 15px;
+}
+
+/* =========================================
+   12. HISTORY
+========================================= */
+
+.booking-card,
+.job-card {
+    background: #ffffff;
+    padding: 22px;
+    margin-bottom: 18px;
+    border: 1px solid #e5eaf2;
+    border-left: 4px solid #f28c18;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(20, 45, 89, 0.06);
+}
+
+.booking-card h3,
+.job-card h3 {
+    color: #142d59;
+}
+
+.booking-card p,
+.job-card p {
+    color: #626f83;
+}
+
+/* =========================================
+   13. ADMIN TABLE
+========================================= */
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.admin-table th {
+    background: #142d59;
+    color: #ffffff;
+    padding: 14px;
+    text-align: left;
+}
+
+.admin-table td {
+    padding: 13px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #626f83;
+}
+
+.admin-table tr:hover {
+    background: #f3f6fb;
+}
+
+/* =========================================
+   14. STATUS
+========================================= */
+
+.status {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.status-online,
+.status-approved,
+.status-accepted,
+.status-completed {
+    background: #e0f5e9;
+    color: #16834a;
+}
+
+.status-offline,
+.status-rejected {
+    background: #ffe5e5;
+    color: #c62828;
+}
+
+.status-pending {
+    background: #fff1d9;
+    color: #c7790b;
+}
+
+/* =========================================
+   15. PROFILE
+========================================= */
+
+.profile-box {
+    width: calc(100% - 30px);
+    max-width: 750px;
+    margin: 25px auto;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #e5eaf2;
+    border-radius: 11px;
+    box-shadow: 0 4px 15px rgba(20, 45, 89, 0.07);
+}
+
+.profile-info {
+    padding: 12px 0;
+    border-bottom: 1px solid #e2e8f0;
+    color: #626f83;
+}
+
+/* =========================================
+   16. AVAILABILITY
+========================================= */
+
+.availability-box {
+    background: #ffffff;
+    padding: 25px;
+    margin: 20px 0;
+    border: 1px solid #e5eaf2;
+    border-radius: 11px;
+    box-shadow: 0 4px 15px rgba(20, 45, 89, 0.07);
+}
+
+.availability-options {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* =========================================
+   17. LOCATION
+========================================= */
+
+.location-box {
+    background: #ffffff;
+    padding: 22px;
+    margin: 20px 0;
+    border: 1px solid #e5eaf2;
+    border-radius: 11px;
+    box-shadow: 0 4px 15px rgba(20, 45, 89, 0.07);
+}
+
+.location-box h3 {
+    color: #142d59;
+    margin-bottom: 12px;
+}
+
+/* =========================================
+   18. NOTIFICATIONS
+========================================= */
+
+.notification {
+    background: #ffffff;
+    border-left: 4px solid #f28c18;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    border-radius: 7px;
+    color: #626f83;
+    box-shadow: 0 3px 10px rgba(20, 45, 89, 0.06);
+}
+
+/* =========================================
+   19. CHAT
+========================================= */
+
+.chat-box {
+    background: #ffffff;
+    padding: 20px;
+    border: 1px solid #e5eaf2;
+    border-radius: 11px;
+    box-shadow: 0 4px 15px rgba(20, 45, 89, 0.07);
+}
+
+/* =========================================
+   20. FOOTER
+========================================= */
+
+footer {
+    width: 100%;
+    padding: 28px 7%;
+    background: #142d59;
+    color: #ffffff;
+    text-align: center;
+}
+
+footer p {
+    color: #dce5f5;
+    margin-top: 8px;
+}
+
+footer a {
+    color: #f28c18;
+}
+
+/* =========================================
+   21. CHATBOT - COMPLETE FIX
+   Header Top
+   Messages Scrollable
+   Input Fixed Bottom
+========================================= */
+
+#chatbot-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+/* Chatbot Toggle Button */
+
+#chatbot-toggle {
+    width: 60px;
+    height: 60px;
+    background: #f28c18;
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    font-size: 25px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Chatbot Main Box */
+
+#chatbot-box {
+    width: 320px;
+    height: 420px;
+    max-height: calc(100vh - 40px);
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(20, 45, 89, 0.2);
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    overflow: hidden !important;
+}
+
+/* Chatbot Header */
+
+#chatbot-header {
+    flex: 0 0 auto !important;
+    width: 100%;
+    min-height: 55px;
+    padding: 15px;
+    background: #142d59;
+    color: #ffffff;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Close Button */
+
+#chatbot-close {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 20px;
+    cursor: pointer;
+    width: auto;
+    padding: 0 5px;
+}
+
+/* Chat Messages Scroll Area */
+
+#chatbot-messages {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    width: 100%;
+
+    padding: 15px;
+
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+
+    background: #f3f6fb;
+    scroll-behavior: smooth;
+    overscroll-behavior: contain;
+}
+
+/* Vertical Scrollbar */
+
+#chatbot-messages::-webkit-scrollbar {
+    width: 7px;
+}
+
+#chatbot-messages::-webkit-scrollbar-track {
+    background: #e5eaf2;
+    border-radius: 10px;
+}
+
+#chatbot-messages::-webkit-scrollbar-thumb {
+    background: #142d59;
+    border-radius: 10px;
+}
+
+#chatbot-messages::-webkit-scrollbar-thumb:hover {
+    background: #f28c18;
+}
+
+/* Bot and User Messages */
+
+.bot-message,
+.user-message {
+    display: block;
+    max-width: 85%;
+    width: fit-content;
+    padding: 10px 13px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.bot-message {
+    background: #ffffff;
+    color: #142d59;
+    margin-right: auto;
+    border: 1px solid #e5eaf2;
+}
+
+.user-message {
+    background: #142d59;
+    color: #ffffff;
+    margin-left: auto;
+}
+
+/* Chatbot Input Area - Always Bottom */
+
+#chatbot-input-area {
+    flex: 0 0 auto !important;
+    width: 100%;
+    min-height: 60px;
+
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+
+    gap: 8px;
+    padding: 10px;
+
+    background: #ffffff;
+    border-top: 1px solid #e5eaf2;
+}
+
+/* Chatbot Input */
+
+#chatbot-input-area #chatbot-input {
+    display: block !important;
+    flex: 1 1 0 !important;
+
+    width: 0 !important;
+    min-width: 0 !important;
+    height: 40px;
+
+    margin: 0 !important;
+    padding: 8px 10px;
+
+    border: 1px solid #d7dfeb;
+    border-radius: 6px;
+    outline: none;
+
+    background: #ffffff;
+    color: #142d59;
+}
+
+#chatbot-input-area #chatbot-input:focus {
+    border-color: #f28c18;
+    box-shadow: 0 0 0 2px rgba(242, 140, 24, 0.10);
+}
+
+/* Chatbot Send Button */
+
+#chatbot-input-area #chatbot-send {
+    display: block !important;
+    flex: 0 0 auto !important;
+
+    width: auto !important;
+    height: 40px;
+
+    margin: 0 !important;
+    padding: 0 15px;
+
+    background: #f28c18;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#chatbot-input-area #chatbot-send:hover {
+    background: #142d59;
+}
+
+/* =========================================
+   22. RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+    .navbar,
+    body > header {
+        padding: 14px 4%;
+    }
+
+    .navbar nav,
+    body > header nav {
+        gap: 15px;
+    }
+
+    .hero {
+        min-height: 280px;
+        padding: 22px 5%;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .services,
+    .how-it-works,
+    .about-section {
+        padding: 30px 5%;
+    }
+
+    .dashboard,
+    .find-worker,
+    .admin-section,
+    .history-section,
+    .jobs-section,
+    .earnings-section {
+        padding: 30px 5%;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .find-worker > div:has(> .worker-card) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================================
+   23. RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .navbar,
+    body > header {
+        flex-direction: column;
+        justify-content: center;
+        padding: 15px 4%;
+        gap: 12px;
+    }
+
+    .logo,
+    .footer-logo,
+    body > header .logo {
+        font-size: 23px;
+    }
+
+    .navbar nav,
+    body > header nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .navbar nav a,
+    body > header nav a {
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 25px 5%;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    .services,
+    .how-it-works {
+        padding: 25px 5%;
+    }
+
+    .dashboard,
+    .find-worker,
+    .admin-section,
+    .history-section,
+    .jobs-section,
+    .earnings-section {
+        padding: 25px 5%;
+    }
+
+    .dashboard-grid,
+    .find-worker > div:has(> .worker-card) {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-header {
+        padding: 20px;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .dashboard-box {
+        min-height: 130px;
+    }
+
+    .about-section {
+        padding: 40px 5%;
+    }
+
+    .about-section h1 {
+        font-size: 27px;
+    }
+
+    .find-worker > h1 {
+        font-size: 25px;
+    }
+
+    .search-form {
+        padding: 20px;
+    }
+
+    .form-box {
+        padding: 25px 20px;
+    }
+
+    .admin-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .availability-options {
+        flex-direction: column;
+    }
+
+    /* Mobile Chatbot */
+
+    #chatbot-container {
+        right: 15px;
+        bottom: 15px;
+    }
+
+    #chatbot-box {
+        width: calc(100vw - 35px);
+        max-width: 320px;
+        height: 400px;
+        max-height: calc(100vh - 30px);
+    }
+
+    #chatbot-toggle {
+        width: 55px;
+        height: 55px;
+    }
+
+    .payment-box,
+    .profile-box,
+    .review-box {
+        margin: 15px auto;
+        padding: 20px;
+    }
+
+    footer {
+        padding: 25px 5%;
+    }
+}
+
+/* =========================================
+   24. FINAL CUSTOMER DASHBOARD FIX
+========================================= */
+
+/* Dashboard and Navbar Spacing */
+
+body:has(.dashboard) .dashboard {
+    padding-top: 25px;
+}
+
+/* Dashboard Heading Orange Banner */
+
+.dashboard-header {
+    background: #f28c18 !important;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    gap: 5px;
+
+    padding: 20px 25px;
+    margin-bottom: 12px;
+
+    border: none;
+    border-radius: 12px;
+}
+
+/* Customer Dashboard Title */
+
+.dashboard-header h1,
+.dashboard-header h2 {
+    width: 100%;
+    color: #ffffff;
+    text-align: center;
+    margin: 0;
+}
+
+/* Subtitle Below Title */
+
+.dashboard-header p {
+    width: 100%;
+    color: #ffffff;
+    text-align: center;
+    margin: 0;
+    font-size: 15px;
+}
+
+/* Subtitle Outside Dashboard Header */
+
+.dashboard-header + p {
+    width: 100%;
+    text-align: center;
+    color: #ffffff;
+    margin: 0 auto 22px;
+}
+
+/* All Page Corner Logos */
+
+.logo {
+    color: #ffffff;
+}
+
+.logo span {
+    color: #f28c18;
+}
+
+/* Navbar and Dashboard Spacing */
+
+body:has(.dashboard) .navbar,
+body:has(.dashboard) > header {
+    margin-bottom: 0;
+}

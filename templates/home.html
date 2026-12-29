@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KaamNow - Find Workers Near You</title>
+
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="logo">Kaam<span>Now</span></div>
+
+    <nav>
+        <a href="{% url 'home' %}" data-i18n="home">Home</a>
+        <a href="{% url 'about' %}" data-i18n="about">About</a>
+        <a href="{% url 'signup' %}" data-i18n="register">Register</a>
+        <a href="{% url 'signup' %}" data-i18n="login">Login</a>
+
+        <select id="language-selector">
+            <option value="en">English</option>
+            <option value="hi">हिंदी</option>
+        </select>
+    </nav>
+</header>
+
+<!-- WORKERS BANNER -->
+<section class="home-banner">
+    <img src="{% static 'images/workers-team.jpg' %}"
+         alt="KaamNow Trusted Workers">
+</section>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero-content">
+        <span class="hero-tag">YOUR WORK, OUR PRIORITY</span>
+
+        <h1 data-i18n="hero_title">
+            Find Trusted Workers Near You
+        </h1>
+
+        <p data-i18n="hero_description">
+            KaamNow connects customers with nearby workers
+            according to work requirement, location, budget
+            and preferred time.
+        </p>
+
+        <a href="{% url 'signup' %}" class="btn"
+           data-i18n="find_worker">
+            Find a Worker →
+        </a>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services">
+    <div class="section-heading">
+        <span>OUR SERVICES</span>
+        <h2 data-i18n="services_title">Services We Provide</h2>
+        <p>Find skilled professionals for your daily needs.</p>
+    </div>
+
+    <div class="services-container">
+
+        <div class="service-box">
+            <div class="service-icon">🔧</div>
+            <h3 data-i18n="plumber">Plumber</h3>
+            <p data-i18n="plumber_desc">
+                Find nearby plumbers for your work.
+            </p>
+        </div>
+
+        <div class="service-box">
+            <div class="service-icon">⚡</div>
+            <h3 data-i18n="electrician">Electrician</h3>
+            <p data-i18n="electrician_desc">
+                Book skilled electricians near you.
+            </p>
+        </div>
+
+        <div class="service-box">
+            <div class="service-icon">🪚</div>
+            <h3 data-i18n="carpenter">Carpenter</h3>
+            <p data-i18n="carpenter_desc">
+                Find experienced carpenters.
+            </p>
+        </div>
+
+        <div class="service-box">
+            <div class="service-icon">🎨</div>
+            <h3 data-i18n="painter">Painter</h3>
+            <p data-i18n="painter_desc">
+                Hire painters for your requirements.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works">
+
+    <div class="section-heading">
+        <span>SIMPLE PROCESS</span>
+        <h2 data-i18n="how_title">How It Works</h2>
+        <p>Book your required worker in four easy steps.</p>
+    </div>
+
+    <div class="steps-container">
+
+        <div class="step">
+            <div class="step-number">01</div>
+            <h3 data-i18n="step1_title">Register</h3>
+            <p data-i18n="step1_desc">
+                Create your KaamNow account.
+            </p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">02</div>
+            <h3 data-i18n="step2_title">Find Worker</h3>
+            <p data-i18n="step2_desc">
+                Select your required service.
+            </p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">03</div>
+            <h3 data-i18n="step3_title">Book</h3>
+            <p data-i18n="step3_desc">
+                Choose a worker and book the service.
+            </p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">04</div>
+            <h3 data-i18n="step4_title">Complete Work</h3>
+            <p data-i18n="step4_desc">
+                Get your work completed safely.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-logo">Kaam<span>Now</span></div>
+    <p data-i18n="footer">
+        © 2026 KaamNow. All Rights Reserved.
+    </p>
+    <p>Connecting People with Skilled Workers.</p>
+</footer>
+
+<!-- AI CHATBOT -->
+<div id="chatbot-container">
+
+    <button id="chatbot-toggle">💬</button>
+
+    <div id="chatbot-box" style="display:none;">
+
+        <div id="chatbot-header">
+            <span data-i18n="chatbot_title">
+                KaamNow AI Assistant
+            </span>
+            <button id="chatbot-close">×</button>
+        </div>
+
+        <div id="chatbot-messages">
+            <div class="bot-message" data-i18n="chatbot_welcome">
+                Hello! Welcome to KaamNow. How can I help you?
+            </div>
+        </div>
+
+        <div id="chatbot-input-area">
+            <input type="text" id="chatbot-input"
+                   placeholder="Ask something..."
+                   data-i18n-placeholder="chatbot_placeholder">
+
+            <button id="chatbot-send" data-i18n="send">
+                Send
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<script src="{% static 'js/script.js' %}"></script>
+
+</body>
+</html>

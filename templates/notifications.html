@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Notifications - KaamNow</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">KaamNow</div>
+
+    <nav>
+        <a href="{% url 'home' %}" data-i18n="home">Home</a>
+        <a href="{% url 'customer_dashboard' %}" data-i18n="dashboard">Dashboard</a>
+
+        <select id="language-selector">
+            <option value="en">English</option>
+            <option value="hi">हिंदी</option>
+        </select>
+    </nav>
+
+</header>
+
+
+<section class="history-section">
+
+    <h1 data-i18n="notifications">Notifications</h1>
+
+
+    <div class="notification">
+
+        <h3 data-i18n="welcome_to_kaamnow">Welcome to KaamNow</h3>
+
+        <p data-i18n="notifications_appear">
+            Your notifications will appear here.
+        </p>
+
+    </div>
+
+
+    <div class="notification">
+
+        <h3 data-i18n="booking_updates">Booking Updates</h3>
+
+        <p data-i18n="booking_updates_message">
+            You will receive booking updates here.
+        </p>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <p data-i18n="footer">© 2026 KaamNow. All Rights Reserved.</p>
+
+</footer>
+
+
+<script src="{% static 'js/script.js' %}"></script>
+
+</body>
+</html>

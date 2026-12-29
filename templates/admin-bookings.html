@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Bookings - KaamNow</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">KaamNow Admin</div>
+
+    <nav>
+        <a href="{% url 'admin_dashboard' %}" data-i18n="dashboard">Dashboard</a>
+        <a href="{% url 'admin_users' %}" data-i18n="users">Users</a>
+        <a href="{% url 'admin_workers' %}" data-i18n="workers">Workers</a>
+        <a href="{% url 'admin_bookings' %}" data-i18n="bookings">Bookings</a>
+        <a href="{% url 'admin_complaints' %}" data-i18n="complaints">Complaints</a>
+        <a href="{% url 'home' %}" data-i18n="website">Website</a>
+
+        <select id="language-selector">
+            <option value="en">English</option>
+            <option value="hi">हिंदी</option>
+        </select>
+    </nav>
+
+</header>
+
+
+<section class="admin-section">
+
+    <h1 data-i18n="all_bookings">All Bookings</h1>
+
+
+    {% if bookings %}
+
+    <table class="admin-table">
+
+        <thead>
+
+            <tr>
+                <th data-i18n="id">ID</th>
+                <th data-i18n="customer">Customer</th>
+                <th data-i18n="worker">Worker</th>
+                <th data-i18n="work">Work</th>
+                <th data-i18n="location">Location</th>
+                <th data-i18n="date">Date</th>
+                <th data-i18n="time">Time</th>
+                <th data-i18n="budget">Budget</th>
+                <th data-i18n="workers">Workers</th>
+                <th data-i18n="status">Status</th>
+            </tr>
+
+        </thead>
+
+
+        <tbody>
+
+            {% for booking in bookings %}
+
+            <tr>
+
+                <td>{{ booking.id }}</td>
+
+                <td>
+                    {{ booking.customer.fullname }}
+                </td>
+
+                <td>
+                    {{ booking.worker.user.fullname }}
+                </td>
+
+                <td>
+                    {{ booking.work }}
+                </td>
+
+                <td>
+                    {{ booking.location }}
+                </td>
+
+                <td>
+                    {{ booking.booking_date }}
+                </td>
+
+                <td>
+                    {{ booking.booking_time }}
+                </td>
+
+                <td>
+                    ₹{{ booking.budget }}
+                </td>
+
+                <td>
+                    {{ booking.workers_required }}
+                </td>
+
+                <td>
+                    <span class="status status-pending">
+                        {{ booking.status }}
+                    </span>
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+    <div class="notification">
+
+        <h3 data-i18n="no_bookings_found">No Bookings Found</h3>
+
+        <p data-i18n="no_bookings_message">
+            There are currently no bookings in the system.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+
+<footer>
+
+    <p data-i18n="admin_footer">© 2026 KaamNow Admin</p>
+
+</footer>
+
+
+<script src="{% static 'js/script.js' %}"></script>
+
+</body>
+</html>

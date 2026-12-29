@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Available Jobs - KaamNow</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">KaamNow</div>
+
+    <nav>
+        <a href="{% url 'worker_dashboard' %}" data-i18n="dashboard">Dashboard</a>
+        <a href="{% url 'available_jobs' %}" data-i18n="available_jobs">Available Jobs</a>
+        <a href="{% url 'availability' %}" data-i18n="availability">Availability</a>
+        <a href="{% url 'home' %}" data-i18n="home">Home</a>
+
+        <select id="language-selector">
+            <option value="en">English</option>
+            <option value="hi">हिंदी</option>
+        </select>
+    </nav>
+</header>
+
+<section class="jobs-section">
+
+    <h1 data-i18n="available_jobs">Available Jobs</h1>
+
+    {% if bookings %}
+
+        {% for booking in bookings %}
+
+            <div class="job-card">
+
+                <h3>{{ booking.work }}</h3>
+
+                <details>
+                    <summary data-i18n="view_job_details">
+                        View Job Details
+                    </summary>
+
+                    <div class="job-details">
+
+                        <p><strong data-i18n="customer">Customer:</strong> {{ booking.customer.fullname }}</p>
+
+                        <p><strong data-i18n="location">Location:</strong> {{ booking.location }}</p>
+
+                        <p><strong data-i18n="date">Date:</strong> {{ booking.booking_date }}</p>
+
+                        <p><strong data-i18n="time">Time:</strong> {{ booking.booking_time }}</p>
+
+                        <p><strong data-i18n="budget">Budget:</strong> ₹{{ booking.budget }}</p>
+
+                        <p><strong data-i18n="workers_required">Workers Required:</strong> {{ booking.workers_required }}</p>
+
+                        <p>
+                            <strong data-i18n="status">Status:</strong>
+                            {{ booking.status }}
+                        </p>
+
+                    </div>
+                </details>
+
+              {% if booking.status == "Pending" or booking.status == "Paid" or booking.status == "Accepted" %}
+                    <div class="job-actions">
+
+                        <form method="POST" action="{% url 'accept_job' %}">
+                            {% csrf_token %}
+
+                            <input type="hidden" name="booking_id" value="{{ booking.id }}">
+
+                            <button type="submit" class="btn-success" data-i18n="accept_job">
+                                Accept Job
+                            </button>
+                        </form>
+
+                        <form method="POST" action="{% url 'reject_job' %}">
+                            {% csrf_token %}
+
+                            <input type="hidden" name="booking_id" value="{{ booking.id }}">
+
+                            <button type="submit" class="btn-danger" data-i18n="reject_job">
+                                Reject Job
+                            </button>
+                        </form>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="job-card">
+            <h3 data-i18n="no_jobs_available">No Jobs Available</h3>
+
+            <p data-i18n="no_jobs_message">
+                New customer jobs will appear here when they are available for workers.
+            </p>
+        </div>
+
+    {% endif %}
+
+</section>
+
+<footer>
+    <p data-i18n="footer">© 2026 KaamNow. All Rights Reserved.</p>
+</footer>
+
+<script src="{% static 'js/script.js' %}"></script>
+
+</body>
+</html>

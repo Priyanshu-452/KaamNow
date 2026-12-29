@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment - KaamNow</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">KaamNow</div>
+
+    <nav>
+        <a href="{% url 'customer_dashboard' %}" data-i18n="dashboard">Dashboard</a>
+        <a href="{% url 'booking_history' %}" data-i18n="bookings">Bookings</a>
+        <a href="{% url 'home' %}" data-i18n="home">Home</a>
+
+        <select id="language-selector">
+            <option value="en">English</option>
+            <option value="hi">हिंदी</option>
+        </select>
+    </nav>
+
+</header>
+
+
+<section class="payment-box">
+
+    <h2 data-i18n="make_payment">Make Payment</h2>
+
+
+    {% if booking %}
+
+    <div class="payment-details">
+
+        <p>
+            <strong data-i18n="work">Work:</strong>
+            {{ booking.work }}
+        </p>
+
+        <p>
+            <strong data-i18n="worker">Worker:</strong>
+            {{ booking.worker.user.fullname }}
+        </p>
+
+        <p>
+            <strong data-i18n="location">Location:</strong>
+            {{ booking.location }}
+        </p>
+
+        <p>
+            <strong data-i18n="amount">Amount:</strong>
+            ₹{{ booking.budget }}
+        </p>
+
+        <p>
+            <strong data-i18n="status">Status:</strong>
+            {{ booking.status }}
+        </p>
+
+    </div>
+
+
+    <form method="POST" action="{% url 'payment' %}?booking_id={{ booking.id }}">
+
+        {% csrf_token %}
+
+
+        <label data-i18n="payment_method">Payment Method</label>
+
+        <select
+            name="payment_method"
+            id="payment_method"
+            required
+            onchange="showPaymentDetails()"
+        >
+
+            <option value="" data-i18n="select_payment_method">
+                Select Payment Method
+            </option>
+
+            <option value="UPI">
+                UPI
+            </option>
+
+            <option value="Online" data-i18n="online_payment">
+                Online Payment
+            </option>
+
+            <option value="Cash" data-i18n="cash">
+                Cash
+            </option>
+
+        </select>
+
+
+        <!-- UPI DETAILS -->
+
+        <div
+            id="upi-section"
+            style="display:none;"
+        >
+
+            <label data-i18n="upi_id">UPI ID</label>
+
+            <input
+                type="text"
+                name="upi_id"
+                id="upi_id"
+                placeholder="example@upi"
+                data-i18n-placeholder="upi_placeholder"
+            >
+
+            <p>
+                <span data-i18n="example">Example:</span>
+                <strong>9876543210@upi</strong>
+            </p>
+
+        </div>
+
+
+        <!-- ONLINE PAYMENT DETAILS -->
+
+        <div
+            id="online-section"
+            style="display:none;"
+        >
+
+            <label data-i18n="card_details">Card / Online Payment Details</label>
+
+            <input
+                type="text"
+                name="card_number"
+                placeholder="Enter Card Number"
+                data-i18n-placeholder="card_number_placeholder"
+            >
+
+            <input
+                type="text"
+                name="card_name"
+                placeholder="Card Holder Name"
+                data-i18n-placeholder="card_name_placeholder"
+            >
+
+            <input
+                type="text"
+                name="expiry"
+                placeholder="MM/YY"
+                data-i18n-placeholder="expiry_placeholder"
+            >
+
+            <input
+                type="password"
+                name="cvv"
+                placeholder="CVV"
+                data-i18n-placeholder="cvv_placeholder"
+            >
+
+        </div>
+
+
+        <!-- CASH -->
+
+        <div
+            id="cash-section"
+            style="display:none;"
+        >
+
+            <p>
+                <span data-i18n="you_selected">You selected</span>
+                <strong data-i18n="cash_payment">Cash Payment</strong>.
+            </p>
+
+            <p data-i18n="cash_payment_message">
+                Payment will be collected from you after
+                the service is completed.
+            </p>
+
+        </div>
+
+
+        <button
+            type="submit"
+            id="pay-button"
+        >
+            <span data-i18n="pay">Pay</span> ₹{{ booking.budget }}
+        </button>
+
+    </form>
+
+    {% else %}
+
+    <div class="notification">
+
+        <h3 data-i18n="booking_not_found">Booking Not Found</h3>
+
+        <p data-i18n="valid_booking_message">
+            Please select a valid booking for payment.
+        </p>
+
+        <a
+            href="{% url 'booking_history' %}"
+            class="btn"
+            data-i18n="booking_history"
+        >
+            Booking History
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+
+<footer>
+
+    <p data-i18n="footer">
+        © 2026 KaamNow. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<script src="{% static 'js/script.js' %}"></script>
+
+
+<script>
+
+function showPaymentDetails() {
+
+    const method =
+        document.getElementById("payment_method").value;
+
+    const upiSection =
+        document.getElementById("upi-section");
+
+    const onlineSection =
+        document.getElementById("online-section");
+
+    const cashSection =
+        document.getElementById("cash-section");
+
+    const upiId =
+        document.getElementById("upi_id");
+
+
+    upiSection.style.display = "none";
+
+    onlineSection.style.display = "none";
+
+    cashSection.style.display = "none";
+
+
+    upiId.required = false;
+
+
+    if (method === "UPI") {
+
+        upiSection.style.display = "block";
+
+        upiId.required = true;
+
+    }
+
+
+    if (method === "Online") {
+
+        onlineSection.style.display = "block";
+
+    }
+
+
+    if (method === "Cash") {
+
+        cashSection.style.display = "block";
+
+    }
+
+}
+
+</script>
+
+
+</body>
+</html>

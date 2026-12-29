@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KaamNow - Job Details</title>
+
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">KaamNow</div>
+
+    <nav>
+
+        <a href="{% url 'worker_dashboard' %}" data-i18n="dashboard">
+            Dashboard
+        </a>
+
+        <a href="{% url 'available_jobs' %}" data-i18n="available_jobs">
+            Available Jobs
+        </a>
+
+        <a href="{% url 'my_jobs' %}" data-i18n="my_jobs">
+            My Jobs
+        </a>
+
+        <select id="language-selector">
+            <option value="en">English</option>
+            <option value="hi">हिंदी</option>
+        </select>
+
+    </nav>
+
+</header>
+
+
+<section class="dashboard">
+
+    <h1 data-i18n="job_details">Job Details</h1>
+
+
+    {% if booking %}
+
+    <div class="worker-card">
+
+        <h3>{{ booking.work }}</h3>
+
+
+        <p>
+            <b data-i18n="customer">Customer:</b>
+            {{ booking.customer.fullname }}
+        </p>
+
+
+        <p>
+            <b data-i18n="mobile">Mobile:</b>
+            {{ booking.customer.mobile }}
+        </p>
+
+
+        <p>
+            <b data-i18n="location">Location:</b>
+            {{ booking.location }}
+        </p>
+
+
+        <p>
+            <b data-i18n="date">Date:</b>
+            {{ booking.booking_date }}
+        </p>
+
+
+        <p>
+            <b data-i18n="time">Time:</b>
+            {{ booking.booking_time }}
+        </p>
+
+
+        <p>
+            <b data-i18n="workers_required">Workers Required:</b>
+            {{ booking.workers_required }}
+        </p>
+
+
+        <p>
+            <b data-i18n="budget">Budget:</b>
+            ₹{{ booking.budget }}
+        </p>
+
+
+        <p>
+            <b data-i18n="status">Status:</b>
+            {{ booking.status }}
+        </p>
+
+
+        <br>
+
+
+        <button
+            type="button"
+            class="btn-success"
+            onclick="acceptJob()"
+            data-i18n="accept_job"
+        >
+            Accept Job
+        </button>
+
+
+        <button
+            type="button"
+            class="btn-danger"
+            onclick="rejectJob()"
+            data-i18n="reject_job"
+        >
+            Reject Job
+        </button>
+
+    </div>
+
+
+    {% else %}
+
+    <div class="notification">
+
+        <h3 data-i18n="job_not_found">Job Not Found</h3>
+
+        <p data-i18n="job_not_found_message">
+            The requested job could not be found.
+        </p>
+
+        <a
+            href="{% url 'available_jobs' %}"
+            class="btn"
+            data-i18n="back_to_available_jobs"
+        >
+            Back to Available Jobs
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+
+<footer>
+
+    <p data-i18n="footer">
+        © 2026 KaamNow. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<script src="{% static 'js/script.js' %}"></script>
+
+</body>
+
+</html>

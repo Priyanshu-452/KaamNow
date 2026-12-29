@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KaamNow - Worker Dashboard</title>
+
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">KaamNow</div>
+
+    <nav>
+
+        <a href="{% url 'home' %}" data-i18n="home">
+            Home
+        </a>
+
+        <a href="{% url 'available_jobs' %}" data-i18n="available_jobs">
+            Available Jobs
+        </a>
+
+        <a href="{% url 'my_jobs' %}" data-i18n="my_jobs">
+            My Jobs
+        </a>
+
+        <a href="{% url 'earnings' %}" data-i18n="earnings">
+            Earnings
+        </a>
+
+        <a href="{% url 'worker_profile' %}" data-i18n="profile">
+            Profile
+        </a>
+
+        <a href="{% url 'logout' %}" data-i18n="logout">
+            Logout
+        </a>
+
+        <select id="language-selector">
+            <option value="en">English</option>
+            <option value="hi">हिंदी</option>
+        </select>
+
+    </nav>
+
+</header>
+
+
+<section class="dashboard">
+
+    <div class="dashboard-header">
+
+        <h1 data-i18n="worker_dashboard">Worker Dashboard</h1>
+
+        {% if user %}
+
+        <p>
+            <span data-i18n="welcome">Welcome,</span>
+            {{ user.fullname }}
+        </p>
+
+        {% else %}
+
+        <p data-i18n="worker_welcome">
+            Welcome to KaamNow Worker Panel
+        </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="dashboard-grid">
+
+
+        <!-- AVAILABLE JOBS -->
+
+        <div class="dashboard-box">
+
+            <h2 data-i18n="available_jobs">Available Jobs</h2>
+
+            <p data-i18n="available_jobs_desc">
+                See nearby jobs according to your skill.
+            </p>
+
+            <a href="{% url 'available_jobs' %}" data-i18n="view_jobs">
+                View Jobs
+            </a>
+
+        </div>
+
+
+        <!-- MY JOBS -->
+
+        <div class="dashboard-box">
+
+            <h2 data-i18n="my_jobs">My Jobs</h2>
+
+            <p data-i18n="my_jobs_desc">
+                View your accepted and completed jobs.
+            </p>
+
+            <a href="{% url 'my_jobs' %}" data-i18n="my_jobs">
+                My Jobs
+            </a>
+
+        </div>
+
+
+        <!-- EARNINGS -->
+
+        <div class="dashboard-box">
+
+            <h2 data-i18n="earnings">Earnings</h2>
+
+            <p data-i18n="earnings_desc">
+                Check your earnings and payment history.
+            </p>
+
+            <a href="{% url 'earnings' %}" data-i18n="view_earnings">
+                View Earnings
+            </a>
+
+        </div>
+
+
+        <!-- AVAILABILITY -->
+
+        <div class="dashboard-box">
+
+            <h2 data-i18n="availability">Availability</h2>
+
+            <p data-i18n="availability_desc">
+                Change your online or offline status.
+            </p>
+
+            <a href="{% url 'availability' %}" data-i18n="manage_availability">
+                Manage Availability
+            </a>
+
+        </div>
+
+
+        <!-- PROFILE -->
+
+        <div class="dashboard-box">
+
+            <h2 data-i18n="profile">Profile</h2>
+
+            <p data-i18n="profile_desc">
+                View your worker profile and details.
+            </p>
+
+            <a href="{% url 'worker_profile' %}" data-i18n="view_profile">
+                View Profile
+            </a>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <p data-i18n="footer">
+        © 2026 KaamNow. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<script src="{% static 'js/script.js' %}"></script>
+
+</body>
+
+</html>

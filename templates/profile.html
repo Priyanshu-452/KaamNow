@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Profile - KaamNow</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">KaamNow</div>
+
+    <nav>
+        <a href="{% url 'customer_dashboard' %}" data-i18n="dashboard">Dashboard</a>
+        <a href="{% url 'home' %}" data-i18n="home">Home</a>
+
+        <select id="language-selector">
+            <option value="en">English</option>
+            <option value="hi">हिंदी</option>
+        </select>
+    </nav>
+
+</header>
+
+
+<section class="profile-box">
+
+    <h1 data-i18n="my_profile">My Profile</h1>
+
+
+    {% if user %}
+
+    <div class="profile-info">
+
+        <p>
+            <strong data-i18n="name">Name:</strong>
+            {{ user.fullname }}
+        </p>
+
+        <p>
+            <strong data-i18n="email">Email:</strong>
+            {{ user.email }}
+        </p>
+
+        <p>
+            <strong data-i18n="mobile">Mobile:</strong>
+            {{ user.mobile }}
+        </p>
+
+        <p>
+            <strong data-i18n="account_type">Account Type:</strong>
+            {{ user.account_type }}
+        </p>
+
+    </div>
+
+    {% else %}
+
+    <div class="notification">
+
+        <h3 data-i18n="profile_not_available">Profile Not Available</h3>
+
+        <p data-i18n="login_to_view_profile">
+            Please login to view your profile.
+        </p>
+
+        <a href="{% url 'login' %}" class="btn" data-i18n="login">
+            Login
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+
+<footer>
+
+    <p data-i18n="footer">© 2026 KaamNow. All Rights Reserved.</p>
+
+</footer>
+
+
+<script src="{% static 'js/script.js' %}"></script>
+
+</body>
+</html>

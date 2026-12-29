@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Booking History - KaamNow</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <!-- Leaflet Map CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <style>
+
+        .worker-map {
+            height: 350px;
+            width: 100%;
+            margin-top: 15px;
+            border-radius: 10px;
+            z-index: 1;
+        }
+
+        .tracking-message {
+            margin-top: 10px;
+            color: #16803c;
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">KaamNow</div>
+
+    <nav>
+
+        <a href="{% url 'customer_dashboard' %}" data-i18n="dashboard">Dashboard</a>
+
+        <a href="{% url 'booking_history' %}" data-i18n="booking_history">Booking History</a>
+
+        <a href="{% url 'home' %}" data-i18n="home">Home</a>
+
+        <select id="language-selector">
+
+            <option value="en">English</option>
+            <option value="hi">हिंदी</option>
+
+        </select>
+
+    </nav>
+
+</header>
+
+
+<section class="history-section">
+
+    <h1 data-i18n="my_booking_history">My Booking History</h1>
+
+
+    {% if bookings %}
+
+        {% for booking in bookings %}
+
+        <div class="booking-card">
+
+            <h3>{{ booking.work }}</h3>
+
+            <p>
+                <strong data-i18n="worker">Worker:</strong>
+                {{ booking.worker.user.fullname }}
+            </p>
+
+            <p>
+                <strong data-i18n="skill">Skill:</strong>
+                {{ booking.worker.skill }}
+            </p>
+
+            <p>
+                <strong data-i18n="location">Location:</strong>
+                {{ booking.location }}
+            </p>
+
+            <p>
+                <strong data-i18n="date">Date:</strong>
+                {{ booking.booking_date }}
+            </p>
+
+            <p>
+                <strong data-i18n="time">Time:</strong>
+                {{ booking.booking_time }}
+            </p>
+
+            <p>
+                <strong data-i18n="budget">Budget:</strong>
+                ₹{{ booking.budget }}
+            </p>
+
+            <p>
+                <strong data-i18n="workers_required">Workers Required:</strong>
+                {{ booking.workers_required }}
+            </p>
+
+            <p>
+
+                <strong data-i18n="status">Status:</strong>
+
+                {% if booking.status == "Accepted" %}
+
+                    <span class="status status-online">
+                        Accepted
+                    </span>
+
+                {% elif booking.status == "Paid" %}
+
+                    <span class="status status-online">
+                        Paid
+                    </span>
+
+                {% elif booking.status == "Pending" %}
+
+                    <span class="status status-pending">
+                        Pending
+                    </span>
+
+                {% elif booking.status == "Rejected" %}
+
+                    <span class="status status-rejected">
+                        Rejected
+                    </span>
+
+                {% elif booking.status == "In Progress" %}
+
+                    <span class="status status-online">
+                        In Progress
+                    </span>
+
+                {% elif booking.status == "Completed" %}
+
+                    <span class="status status-approved">
+                        Completed
+                    </span>
+
+                {% else %}
+
+                    <span class="status status-pending">
+                        {{ booking.status }}
+                    </span>
+
+                {% endif %}
+
+            </p>
+
+
+            <!-- PAYMENT OPTION -->
+
+            {% if booking.status == "Accepted" %}
+
+                <a
+                    href="{% url 'payment' %}?booking_id={{ booking.id }}"
+                    class="btn"
+                >
+                    Pay Now
+                </a>
+
+            {% elif booking.status == "Paid" or booking.status == "In Progress" or booking.status == "Completed" %}
+
+                <p>
+                    <strong>Payment:</strong>
+                    Payment Completed
+                </p>
+
+            {% endif %}
+
+
+            <!-- LIVE WORKER TRACKING MAP -->
+
+            {% if booking.status == "In Progress" %}
+
+                <div class="live-tracking-section">
+
+                    <h3>Live Worker Tracking</h3>
+
+                    <p>
+                        Track {{ booking.worker.user.fullname }}'s location.
+                    </p>
+
+                    <div
+                        id="worker-map-{{ booking.id }}"
+                        class="worker-map"
+                    ></div>
+
+                    <p
+                        id="tracking-message-{{ booking.id }}"
+                        class="tracking-message"
+                    >
+                        Fetching worker location...
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+
+        </div>
+
+        {% endfor %}
+
+
+    {% else %}
+
+        <div class="notification">
+
+            <h3 data-i18n="no_bookings">No Bookings Yet</h3>
+
+            <p data-i18n="booking_history_message">
+                Your booking history will appear here.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+
+<footer>
+
+    <p data-i18n="footer">© 2026 KaamNow. All Rights Reserved.</p>
+
+</footer>
+
+
+<script src="{% static 'js/script.js' %}"></script>
+
+<!-- Leaflet Map JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+
+<script>
+
+// ======================================
+// CUSTOMER LIVE WORKER TRACKING
+// ======================================
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    console.log("Customer Live Tracking Started");
+
+    {% for booking in bookings %}
+
+    {% if booking.status == "In Progress" %}
+
+    (function() {
+
+        const bookingId = "{{ booking.id }}";
+
+        console.log("Tracking Booking ID:", bookingId);
+
+        const mapElement = document.getElementById(
+            "worker-map-" + bookingId
+        );
+
+        const messageElement = document.getElementById(
+            "tracking-message-" + bookingId
+        );
+
+        if (!mapElement || !messageElement) {
+
+            console.error("Map or message element not found:", bookingId);
+
+            return;
+
+        }
+
+        let workerMap = null;
+        let workerMarker = null;
+
+        // FETCH WORKER LOCATION
+
+        function getWorkerLocation() {
+
+            console.log("Fetching location for booking:", bookingId);
+
+            fetch(
+                "{% url 'get_worker_location' %}?booking_id=" +
+                encodeURIComponent(bookingId)
+            )
+
+            .then(response => {
+
+                console.log("Booking ID:", bookingId);
+
+                console.log("API Status:", response.status);
+
+                if (!response.ok) {
+
+                    return response.json().then(data => {
+
+                        throw new Error(
+                            data.error || "HTTP Error: " + response.status
+                        );
+
+                    });
+
+                }
+
+                return response.json();
+
+            })
+
+            .then(data => {
+
+                console.log("Location API Response:", data);
+
+                if (!data.success) {
+
+                    messageElement.innerText =
+                        data.error || "Worker location not available.";
+
+                    return;
+
+                }
+
+                const latitude = Number(data.latitude);
+                const longitude = Number(data.longitude);
+
+                if (
+                    !Number.isFinite(latitude) ||
+                    !Number.isFinite(longitude) ||
+                    latitude < -90 ||
+                    latitude > 90 ||
+                    longitude < -180 ||
+                    longitude > 180
+                ) {
+
+                    messageElement.innerText =
+                        "Invalid worker location received.";
+
+                    return;
+
+                }
+
+                const workerPosition = [
+                    latitude,
+                    longitude
+                ];
+
+                // CREATE MAP FIRST TIME
+
+                if (!workerMap) {
+
+                    workerMap = L.map(mapElement).setView(
+                        workerPosition,
+                        16
+                    );
+
+                    L.tileLayer(
+                        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                        {
+
+                            attribution:
+                                '&copy; OpenStreetMap contributors'
+
+                        }
+                    ).addTo(workerMap);
+
+                    workerMarker = L.marker(workerPosition)
+                        .addTo(workerMap)
+                        .bindPopup("Your Worker");
+
+                    workerMarker.openPopup();
+
+                }
+
+                // UPDATE EXISTING MARKER
+
+                else {
+
+                    workerMarker.setLatLng(workerPosition);
+
+                    workerMap.panTo(workerPosition);
+
+                }
+
+                messageElement.innerText =
+                    "Live location updated successfully.";
+
+                console.log(
+                    "Worker Coordinates:",
+                    latitude,
+                    longitude
+                );
+
+            })
+
+            .catch(error => {
+
+                console.error(
+                    "Tracking Error for Booking:",
+                    bookingId,
+                    error
+                );
+
+                messageElement.innerText =
+                    "Tracking Error: " + error.message;
+
+            });
+
+        }
+
+
+        // FIRST LOCATION REQUEST
+
+        getWorkerLocation();
+
+
+        // REFRESH LOCATION EVERY 7 SECONDS
+
+        setInterval(
+            getWorkerLocation,
+            7000
+        );
+
+
+    })();
+
+    {% endif %}
+
+    {% endfor %}
+
+});
+
+</script>
+
+
+</body>
+</html>

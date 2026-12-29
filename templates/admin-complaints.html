@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Complaints - KaamNow</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">KaamNow Admin</div>
+
+    <nav>
+        <a href="{% url 'admin_dashboard' %}" data-i18n="dashboard">Dashboard</a>
+        <a href="{% url 'admin_users' %}" data-i18n="users">Users</a>
+        <a href="{% url 'admin_workers' %}" data-i18n="workers">Workers</a>
+        <a href="{% url 'admin_bookings' %}" data-i18n="bookings">Bookings</a>
+        <a href="{% url 'admin_complaints' %}" data-i18n="complaints">Complaints</a>
+        <a href="{% url 'home' %}" data-i18n="website">Website</a>
+
+        <select id="language-selector">
+            <option value="en">English</option>
+            <option value="hi">हिंदी</option>
+        </select>
+    </nav>
+
+</header>
+
+
+<section class="admin-section">
+
+    <h1 data-i18n="complaints">Complaints</h1>
+
+    <div class="notification">
+
+        <h3 data-i18n="no_complaints_found">No Complaints Found</h3>
+
+        <p data-i18n="complaint_management_message">
+            Complaint management will be available here.
+        </p>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <p data-i18n="admin_footer">© 2026 KaamNow Admin</p>
+
+</footer>
+
+
+<script src="{% static 'js/script.js' %}"></script>
+
+</body>
+</html>

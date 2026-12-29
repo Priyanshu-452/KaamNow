@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Worker - KaamNow</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">KaamNow</div>
+
+    <nav>
+        <a href="{% url 'customer_dashboard' %}" data-i18n="dashboard">Dashboard</a>
+        <a href="{% url 'booking_history' %}" data-i18n="booking_history">Booking History</a>
+        <a href="{% url 'home' %}" data-i18n="home">Home</a>
+
+        <select id="language-selector">
+            <option value="en">English</option>
+            <option value="hi">हिंदी</option>
+        </select>
+    </nav>
+
+</header>
+
+
+<section class="booking-box">
+
+    <h1 data-i18n="book_worker">Book Worker</h1>
+
+
+    {% if worker %}
+
+    <div class="booking-details">
+
+        <h3 data-i18n="worker_details">Worker Details</h3>
+
+        <p>
+            <strong data-i18n="name">Name:</strong>
+            {{ worker.user.fullname }}
+        </p>
+
+        <p>
+            <strong data-i18n="skill">Skill:</strong>
+            {{ worker.skill }}
+        </p>
+
+        <p>
+            <strong data-i18n="experience">Experience:</strong>
+            {{ worker.experience }}
+        </p>
+
+        <p>
+            <strong data-i18n="location">Location:</strong>
+            {{ worker.location }}
+        </p>
+
+        <p>
+            <strong data-i18n="rate">Rate:</strong>
+            ₹{{ worker.rate }}
+        </p>
+
+    </div>
+
+
+    <form method="POST" action="{% url 'booking' %}">
+
+        {% csrf_token %}
+
+        <input
+            type="hidden"
+            name="worker_id"
+            value="{{ worker.id }}"
+        >
+
+
+        <label data-i18n="work_required">Work Required</label>
+
+        <input
+            type="text"
+            name="work"
+            placeholder="Enter required work"
+            data-i18n-placeholder="work_placeholder"
+            required
+        >
+
+
+        <label data-i18n="work_location">Work Location</label>
+
+        <input
+            type="text"
+            name="location"
+            placeholder="Enter work location"
+            data-i18n-placeholder="work_location_placeholder"
+            required
+        >
+
+
+        <label data-i18n="booking_date">Booking Date</label>
+
+        <input
+            type="date"
+            id="booking_date"
+            name="booking_date"
+            required
+        >
+
+
+        <label data-i18n="booking_time">Booking Time</label>
+
+        <input
+            type="time"
+            name="booking_time"
+            required
+        >
+
+
+        <label data-i18n="budget">Budget</label>
+
+        <input
+            type="number"
+            name="budget"
+            placeholder="Enter your budget"
+            data-i18n-placeholder="budget_placeholder"
+            min="0"
+            required
+        >
+
+
+        <label data-i18n="number_of_workers">Number of Workers</label>
+
+        <input
+            type="number"
+            name="workers_required"
+            value="1"
+            min="1"
+            required
+        >
+
+
+        <button type="submit" data-i18n="confirm_booking">
+            Confirm Booking
+        </button>
+
+    </form>
+
+
+    {% else %}
+
+    <div class="notification">
+
+        <h3 data-i18n="worker_not_selected">Worker Not Selected</h3>
+
+        <p data-i18n="select_worker_message">
+            Please select a worker before booking.
+        </p>
+
+        <a href="{% url 'find_worker' %}" class="btn" data-i18n="find_worker">
+            Find Worker
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+
+<footer>
+
+    <p data-i18n="footer">© 2026 KaamNow. All Rights Reserved.</p>
+
+</footer>
+
+
+<script src="{% static 'js/script.js' %}"></script>
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const dateInput = document.getElementById("booking_date");
+
+    if (dateInput) {
+
+        const today = new Date();
+
+        const year = today.getFullYear();
+
+        const month = String(
+            today.getMonth() + 1
+        ).padStart(2, "0");
+
+        const day = String(
+            today.getDate()
+        ).padStart(2, "0");
+
+        const todayDate =
+            year + "-" + month + "-" + day;
+
+        dateInput.min = todayDate;
+
+    }
+
+});
+
+</script>
+
+
+</body>
+</html>

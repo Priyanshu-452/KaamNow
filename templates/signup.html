@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KaamNow - Sign Up</title>
+
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">KaamNow</div>
+
+    <nav>
+
+        <a href="{% url 'home' %}" data-i18n="home">
+            Home
+        </a>
+
+        <a href="{% url 'login' %}" data-i18n="login">
+            Login
+        </a>
+
+        <select id="language-selector">
+            <option value="en">English</option>
+            <option value="hi">हिंदी</option>
+        </select>
+
+    </nav>
+
+</header>
+
+
+<section class="form-section">
+
+    <div class="form-box">
+
+        <h1 data-i18n="signup_title">Create Account</h1>
+
+
+        {% if error %}
+
+        <p style="color: red;">
+            {{ error }}
+        </p>
+
+        {% endif %}
+
+
+        <form
+            method="POST"
+            action="{% url 'signup' %}"
+        >
+
+            {% csrf_token %}
+
+
+            <label data-i18n="fullname">Full Name</label>
+
+            <input
+                type="text"
+                name="fullname"
+                placeholder="Enter your full name"
+                data-i18n-placeholder="fullname_placeholder"
+                required
+            >
+
+
+            <label data-i18n="email">Email</label>
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter your email"
+                data-i18n-placeholder="email_placeholder"
+                required
+            >
+
+
+            <label data-i18n="mobile">Mobile Number</label>
+
+            <input
+                type="text"
+                name="mobile"
+                placeholder="Enter mobile number"
+                data-i18n-placeholder="mobile_placeholder"
+                required
+            >
+
+
+            <label data-i18n="password">Password</label>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Create password"
+                data-i18n-placeholder="create_password_placeholder"
+                required
+            >
+
+
+            <label data-i18n="register_as">Register As</label>
+
+            <select
+                name="account_type"
+                required
+            >
+
+                <option value="" data-i18n="select_account">
+                    Select Account Type
+                </option>
+
+                <option value="Customer" data-i18n="customer">
+                    Customer
+                </option>
+
+                <option value="Worker" data-i18n="worker">
+                    Worker
+                </option>
+
+            </select>
+
+
+            <button type="submit" data-i18n="signup_button">
+                Sign Up
+            </button>
+
+        </form>
+
+
+        <p>
+
+            <span data-i18n="already_account">Already have an account?</span>
+
+            <a href="{% url 'login' %}" data-i18n="login">
+                Login
+            </a>
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <p data-i18n="footer">
+        © 2026 KaamNow. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<script src="{% static 'js/script.js' %}"></script>
+
+</body>
+
+</html>

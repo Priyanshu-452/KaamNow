@@ -1,0 +1,11 @@
+name,skill,experience,location,rate,available
+bhanu chouhan,Electrician,20,ujjain,40000.0,False
+tanver nayak,Electrician,5year,Indore,40000.0,True
+reva malvi ,Electrician,5year,dewas,30000.0,True
+rekha chouhan,Plumber,3 year,ujjain,5000.0,True
+deraj nayak ,Labour,25,Indore,3500.0,True
+rajveer mehta,Painter,18,gova,60000.0,True
+karn kanasiya ,Carpenter,14,karnatka,4500.0,True
+rajiv shrma,Cleaner,5year,Ratlam,10000.0,True
+arvin rana,Painter,2 year,indore,50000.0,True
+shaurya pratap,Cleaner,5year,ujjain,10.0,True
